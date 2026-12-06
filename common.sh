@@ -104,7 +104,7 @@ app_setup() {
 
 systemd_setup() {
 
-    cp $SCRIPT_DIR/shell-roboshop-common/$app_name.service /etc/systemd/system/$app_name.service &>>"$LOGS_FILE"
+    cp $SCRIPT_DIR/$app_name.service /etc/systemd/system/$app_name.service &>>"$LOGS_FILE"
     VALIDATE $? "Copying $app_name systemd service file"
 
     systemctl daemon-reload &>>"$LOGS_FILE"
