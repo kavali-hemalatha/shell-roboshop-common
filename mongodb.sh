@@ -4,7 +4,7 @@ source ./common.sh
 
 check_root_user
 
-cp $SCRIPT_DIR/shell-roboshop-common/mongo.repo /etc/yum.repos.d/mongo.repo &>>$LOGS_FILE
+cp $SCRIPT_DIR/mongo.repo /etc/yum.repos.d/mongo.repo &>>$LOGS_FILE
 VALIDATE $? "Adding MongoDB repo"
 
 dnf install mongodb-org -y &>>$LOGS_FILE
