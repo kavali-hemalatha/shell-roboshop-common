@@ -89,8 +89,8 @@ app_setup() {
     mkdir -p /app
     VALIDATE $? "Creating /app directory"
 
-    curl -L -o /tmp/$app_name.zip https://roboshop-artifacts.s3.amazonaws.com/$1.zip
-    VALIDATE $? "Downloading $1 code"
+    curl -L -o /tmp/$app_name.zip https://roboshop-artifacts.s3.amazonaws.com/$app_name.zip
+    VALIDATE $? "Downloading $app_name code"
 
     cd /app
     VALIDATE $? "Changing directory to /app"
@@ -99,7 +99,7 @@ app_setup() {
     VALIDATE $? "Cleaning /app directory"
 
     unzip -o /tmp/$app_name.zip &>>"$LOGS_FILE"
-    VALIDATE $? "Extracting $1 code"
+    VALIDATE $? "Extracting $app_name code"
 }
 
 systemd_setup() {
