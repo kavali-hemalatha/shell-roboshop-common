@@ -3,7 +3,7 @@
 source ./common.sh
 check_root_user
 
-cp $SCRIPT_DIR/shell-roboshop-common/rabbitmq.repo /etc/yum.repos.d/rabbitmq.repo &>>$LOGS_FILE
+cp $SCRIPT_DIR/rabbitmq.repo /etc/yum.repos.d/rabbitmq.repo &>>$LOGS_FILE
 VALIDATE $? "Adding RabbitMQ repo"
 
 dnf install rabbitmq-server -y &>>$LOGS_FILE
