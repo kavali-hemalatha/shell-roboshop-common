@@ -33,10 +33,7 @@ VALIDATE() {
 }
 
 nodejs_setup() {
-    dnf list installed nodejs &>>"$LOGS_FILE"
-    if [ $? -eq 0 ]; then
-        echo -e "$Y NodeJS is already installed.....SKIPPING $N" | tee -a "$LOGS_FILE"
-    else 
+   
         dnf module list nodejs &>>"$LOGS_FILE"
         VALIDATE $? "Checking NodeJS module"
 
@@ -51,7 +48,6 @@ nodejs_setup() {
 
         npm install &>>"$LOGS_FILE"
         VALIDATE $? "Installing NodeJS dependencies"
-    fi
 }
 
 java_setup() {
